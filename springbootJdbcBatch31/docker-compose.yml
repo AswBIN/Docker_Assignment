@@ -1,0 +1,26 @@
+version: "3"
+services:
+  application:
+    image: springb
+    ports:
+      - "8080:8080"
+    networks:
+      - spring-net
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysqldb:3306/springdata
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: Test@1234
+    depends_on:
+      - mysqldb
+    restart: always
+  mysqldb:
+    image: mysql:8.4.13
+    networks:
+      - spring-net
+    environment:
+      MYSQL_ROOT_PASSWORD: Test@1234
+      MYSQL_DATABASE: springdata
+    volumes:
+      - /home/ec2-user/app:/var/lib/mysql
+networks:
+  spring-net:
