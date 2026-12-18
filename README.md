@@ -1,63 +1,68 @@
 # Docker_Assignment
-Step 1 :
+Step 1 :<br/>
 Create an EC2 instace (AMI - Amazon Linux) and allow Port 8080 in Security Group Inbound Rules
 
-Step 2 :
+Step 2 :<br/>
 Connect the EC2 instance with MobaXterm and upload the project file to the EC2 instance
 
-Step 3 :
-Install Maven :-
+Step 3 :<br/>
+Install Maven :-<br/>
 #sudo yum install maven -y
 
-Step 4 :
-Install Docker :-
+Step 4 :<br/>
+Install Docker :-<br/>
 #sudo yum install docker -y 
 
-Step 5 :
-Install Docker Compose :-
+Step 5 :<br/>
+Install Docker Compose :-<br/>
 #sudo curl -L "https://github.com/docker/compose/releases/download/1.24.0/dockercompose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
-Step 6 :
-Install and configure MySql :-
-# sudo dnf install https://dev.mysql.com/get/mysql84-community-release-el9-1.noarch.rpm -y 
-# sudo dnf install mysql-community-server -y 
-# sudo systemctl start mysqld 
-# sudo systemctl enable mysqld 
-# sudo systemctl status mysqld
 
-Get the temporary MySQL root password :-
-# sudo grep 'temporary password' /var/log/mysqld.log
+Step 6 :<br/>
+Install and configure MySql :-<br/>
+#sudo dnf install https://dev.mysql.com/get/mysql84-community-release-el9-1.noarch.rpm -y <br/>
+#sudo dnf install mysql-community-server -y <br/>
+#sudo systemctl start mysqld <br/>
+#sudo systemctl enable mysqld <br/>
+#sudo systemctl status mysqld<br/>
 
-Login :- 
-# mysql -u root -p 
+Get the temporary MySQL root password :-<br/>
+#sudo grep 'temporary password' /var/log/mysqld.log<br/>
 
-Then change the root password :-
- ALTER USER 'root'@'localhost' IDENTIFIED BY 'Test@1234';
+Login :- <br/>
+#mysql -u root -p <br/>
 
-Step 7 :-
-Edit password on file :- 
-# cd springbootJdbcBatch31/src/main/resources/
-# vim application.properties
+Then change the root password :-<br/>
+ ALTER USER 'root'@'localhost' IDENTIFIED BY 'Test@1234';<br/>
 
-Step 8 :-
-Build the maven project :-
-# cd springbootJdbcBatch31
-# mvn clean package
+Step 7 :-<br/>
+Edit password on file :- <br/>
+#cd springbootJdbcBatch31/src/main/resources/<br/>
+#vim application.properties<br/>
 
-Step 9 :-
-Create the Dockerfile :-
+Step 8 :-<br/>
+Build the maven project :-<br/>
+#cd springbootJdbcBatch31<br/>
+#mvn clean package<br/>
+
+Step 9 :-<br/>
+Create the Dockerfile :-<br/>
+```
 FROM eclipse-temurin:17-jdk
 MAINTAINER AswBIN
 COPY target/springbootJdbcBatch31-0.0.1-SNAPSHOT.jar /springbootJdbcBatch31-0.0.1-SNAPSHOT.jar
 EXPOSE 8080
 ENTRYPOINT ["java","-jar","springbootJdbcBatch31-0.0.1-SNAPSHOT.jar"]
+```
 
 Step 10 :-
 Build the image from Dockerfile :-
-# docker build -t springb .
+#docker build -t springb .
 
 
- Step 11 :-
-Create the docker-compose.yml file :-
+Step 11 :-
+
+Create the docker-compose.yml file :-<br />
+```
 version: "3"
 services:
   application:
@@ -84,11 +89,12 @@ services:
       - /home/ec2-user/app:/var/lib/mysql
 networks:
   spring-net:
+```
 
-Step 12 :-
-Start the application and database using docker-compose :-
-# docker-compose up -d
+Step 12 :-<br/>
+Start the application and database using docker-compose :-<br/>
+#docker-compose up -d<br/>
 
-Step 13 :-
-Access the application :-
-Open browser and goto URL :- http://<public-ip>:8080
+Step 13 :-<br/>
+Access the application :-<br/>
+Open browser and goto URL :- http://\<public-ip>:8080
